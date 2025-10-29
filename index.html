@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>忘却</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+      color: #e6e6e6;
+      font-family: 'Noto Serif JP', serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    input {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      border: 1px solid #444;
+      border-radius: 4px;
+      background: #111;
+      color: #eee;
+      outline: none;
+      text-align: center;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+      border-color: #c00;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 0.5rem 1.5rem;
+      background: #c00;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #a00;
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    .message {
+      margin-top: 1rem;
+      font-size: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .message.visible {
+      opacity: 1;
+    }
+
+    .success {
+      color: #0f0;
+    }
+
+    .error {
+      color: #f33;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>『■▲★■』を解読せよ。</h1>
+  <input type="text" id="answer" placeholder="入力..." />
+  <button onclick="checkAnswer()">確認</button>
+  <div id="message" class="message"></div>
+
+  <script>
+/* ⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️ここを見ている方へ⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️
+	【第二回】コード閲覧者だけがわかるコメントでニヤニヤする会
+	今回は「銃」という単語を入れて違和感なく元動画にコメントしてください。
+	また、別で答えに関してコメントする場合は直接答えを書くのではなく、解法に関するコメントでお願いします。
+	もちろん暗号だけじゃなくストーリーに関する考察も待ってますよ！
+*/
+
+    function checkAnswer() {
+      const input = document.getElementById('answer');
+      const message = document.getElementById('message');
+      const answer = input.value.trim();
+      const validAnswers = ['dead', 'DEAD', 'Dead'];
+
+      if (validAnswers.includes(answer)) {
+        message.textContent = '正解...';
+        message.className = 'message success visible';
+        setTimeout(() => {
+          window.location.href = 'https://youtu.be/n7HgUdDgfMQ';
+        }, 1000);
+      } else {
+        message.textContent = '不正解';
+        message.className = 'message error visible';
+        input.classList.add('shake');
+        setTimeout(() => input.classList.remove('shake'), 400);
+      }
+    }
+    document.getElementById('answer').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') checkAnswer();
+    });
+
+/* ⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️余談⚠️⚠️⚠️⚠️⚠️⚠️⚠️⚠️
+	この試みを始めたのは秘密の共有がワクワクすると考えたからです。
+	また、答えが見えちゃってもいいのかについてですが、「裏技」や「ズル」できる余地も残す方が楽しいと判断しました。
+
+	さて、今回は暗号の難易度を少し上げてみました。ここを見ている皆さんは答えは知っているかと思いますが、
+	解法に関してもコメントなどの集合知を活用しつつ解き明かしてみてください！
+	もちろん答えを直接コメントに書くのは無しでよろしくお願いします！
+	ちなみに自分としては今回の暗号は「3日持てばいいな」くらいの感覚です。
+	どのくらい暗号をこねくり回していいかの判断も反応を見つつやっていこうと思います。
+	ではここまで見ていただいてありがとうございました！！！
+*/
+  </script>
+</body>
+</html>
